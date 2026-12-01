@@ -15,14 +15,14 @@ from dotenv import load_dotenv
 from features import FEATURES, build_features
 
 load_dotenv()
-KEY = os.getenv("PKBR3J4CLDEM6PFNNMTKK6QQ2S")
-SECRET = os.getenv("88wZ9XC1jhoaKJnAMwTGrjvHVL8yZ5gJ6gakf3Ynntmu")
+KEY = os.getenv("ALPACA_API_KEY")
+SECRET = os.getenv("ALPACA_API_SECRET")
 
 SYMBOLS = ["AAPL", "NVDA", "MSFT", "META", "AMD"]
 THRESHOLD = 0.60          # buy if P(up) is at least this
 POSITION_USD = 500        # dollars per trade
 MAX_ORDERS_PER_RUN = 3    # safety cap
-DRY_RUN = True            # True = print only, False = place paper orders
+DRY_RUN = False           
 
 trading = TradingClient(KEY, SECRET, paper=True)  # paper=True: never touches real money
 data = StockHistoricalDataClient(KEY, SECRET)

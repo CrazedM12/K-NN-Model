@@ -5,7 +5,7 @@ from features import FEATURES, to_daily, build_features
 from model import train_knn
 
 SYMBOLS = ["AAPL", "NVDA", "MSFT", "META", "AMD"]
-START, END = "2025-01-01", "2025-04-01"  # END is exclusive
+START, END = "2025-01-01", "2025-05-01"  # END is exclusive
 THRESHOLD = 0.60  # "strong enough" vote
 
 frames, latest_rows = [], {}
