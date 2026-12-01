@@ -1,0 +1,29 @@
+name: Auto Trader
+
+on:
+  schedule:
+    - cron: "30 19 * * 1-5"   # 2:30 PM CDT (summer)
+    - cron: "30 20 * * 1-5"   # 2:30 PM CST (winter)
+  workflow_dispatch:
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - run: python trader.py
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_API_SECRET: ${{ secrets.ALPACA_API_SECRET }}
+          THRESHOLD: "0.60"
+          POSITION_USD: "500"
+          MAX_ORDERS_PER_RUN: "3"
+          DRY_RUN: "true"      # change to "false" when ready

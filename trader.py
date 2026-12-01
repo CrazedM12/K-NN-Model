@@ -43,8 +43,8 @@ def recent_daily_bars(symbol, days=90):
 
 def main():
     clock = trading.get_clock()
-    if clock.is_open:
-        print("Market is open: today's daily bar is incomplete. Run after the close.")
+    if not clock.is_open:
+        print("Market is closed, exiting.")
         return
 
     held = {p.symbol for p in trading.get_all_positions()}
