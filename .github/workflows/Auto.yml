@@ -18,14 +18,7 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Check secrets
-        env:
-          ALPACA_API_KEY: ${{ secrets.API_KEY }}
-          ALPACA_API_SECRET: ${{ secrets.API_SECRET }}
-        run: |
-          [ -n "$ALPACA_API_KEY" ] && echo "KEY is set" || echo "KEY is EMPTY"
-          [ -n "$ALPACA_API_SECRET" ] && echo "SECRET is set" || echo "SECRET is EMPTY"  
-          
+     
 
       - run: python trader.py
         env:
