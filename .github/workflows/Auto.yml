@@ -2,7 +2,7 @@ name: Auto Trader
 
 on:
   schedule:
-    - cron: "30 20 * * 1-5"   # 2:30 PM CST (winter). Change to "30 19 * * 1-5" when daylight saving starts in March
+    - cron: "0 20 * * 1-5"   # 2:00 PM CST (winter). Use "0 19 * * 1-5" for 2:00 PM CDT (summer)
   workflow_dispatch:
 
 jobs:

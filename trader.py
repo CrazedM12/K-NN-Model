@@ -20,7 +20,7 @@ SECRET = os.getenv("ALPACA_API_SECRET")
 
 SYMBOLS = ["AAPL", "NVDA", "MSFT", "META", "AMD"]
 THRESHOLD = 0.60          # buy if P(up) is at least this
-POSITION_USD = 500        # dollars per trade
+POSITION_USD = 2000        # dollars per trade
 MAX_ORDERS_PER_RUN = 3    # safety cap
 DRY_RUN = False           
 
